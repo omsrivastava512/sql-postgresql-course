@@ -2,6 +2,8 @@
 
 13 November 2026, Asia/Kolkata. Follow-up to the [first research memo](Authenticated%20access%20-%20research%20and%20batch%20recommendation.md). This investigation addresses the remaining implementation choices and gives the broader identity lifecycle a concrete teaching route. It does not implement lessons 33–35 or certify an Auth integration.
 
+Follow-up, 15 November 2026: the [account-lifecycle specification](Account%20lifecycle%20-%20research%20and%20lesson%20specification.md) develops onboarding repair, known-account invitations and focused session/access boundaries into proposed lessons 36–38. Its [research log](Account%20lifecycle%20-%20research%20log.md) separates new evidence from pending live tests. The dated findings below are preserved.
+
 ## What this investigation changes
 
 Keep the connected sign-in → permitted request → accepted order → receipt-recovery journey. Strengthen the next batch in three ways:
