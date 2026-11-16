@@ -376,3 +376,49 @@ This delivery adds 25 files and updates 10 existing documentation files. The tab
 | [TOPIC_INVENTORY.md](TOPIC_INVENTORY.md) | 14, 122–123, 131–134, 138, 140–141, 143, 177, 179 |
 | [VERIFICATION.md](VERIFICATION.md) | 3, 7–9, 17, 22, 28–71 |
 | [labs/README.md](labs/README.md) | 3, 47, 87–100 |
+
+## Account-lifecycle implementation — 2026-11-16
+
+Three independent article/lab pairs add profile repair, recipient-bound invitations and sessions versus current membership. The 26 new files use existing dependencies and preserve earlier lesson/test scopes. Ten shared course records connect the material and distinguish offline evidence from pending live and reader checks. No learning file or Git history is changed by this delivery.
+
+| New file | Lines |
+|---|---|
+| [articles/36-onboarding-repair.md](articles/36-onboarding-repair.md) | 1–66 |
+| [articles/37-membership-invitations.md](articles/37-membership-invitations.md) | 1–52 |
+| [articles/38-sessions-and-access.md](articles/38-sessions-and-access.md) | 1–55 |
+| [labs/36-onboarding-repair/README.md](labs/36-onboarding-repair/README.md) | 1–74 |
+| [labs/36-onboarding-repair/request.mjs](labs/36-onboarding-repair/request.mjs) | 1–165 |
+| [labs/36-onboarding-repair/setup.sql](labs/36-onboarding-repair/setup.sql) | 1–43 |
+| [labs/36-onboarding-repair/solution.sql](labs/36-onboarding-repair/solution.sql) | 1–43 |
+| [labs/36-onboarding-repair/transfer.sql](labs/36-onboarding-repair/transfer.sql) | 1–6 |
+| [labs/37-membership-invitations/README.md](labs/37-membership-invitations/README.md) | 1–80 |
+| [labs/37-membership-invitations/request.mjs](labs/37-membership-invitations/request.mjs) | 1–34 |
+| [labs/37-membership-invitations/setup.sql](labs/37-membership-invitations/setup.sql) | 1–84 |
+| [labs/37-membership-invitations/solution.sql](labs/37-membership-invitations/solution.sql) | 1–171 |
+| [labs/37-membership-invitations/transfer.sql](labs/37-membership-invitations/transfer.sql) | 1–15 |
+| [labs/38-sessions-and-access/README.md](labs/38-sessions-and-access/README.md) | 1–70 |
+| [labs/38-sessions-and-access/request.mjs](labs/38-sessions-and-access/request.mjs) | 1–47 |
+| [labs/38-sessions-and-access/setup.sql](labs/38-sessions-and-access/setup.sql) | 1–54 |
+| [labs/38-sessions-and-access/solution.sql](labs/38-sessions-and-access/solution.sql) | 1–76 |
+| [labs/38-sessions-and-access/transfer.sql](labs/38-sessions-and-access/transfer.sql) | 1–13 |
+| [labs/account-lifecycle-fixture.mjs](labs/account-lifecycle-fixture.mjs) | 1–123 |
+| [supabase/account-lifecycle/README.md](supabase/account-lifecycle/README.md) | 1–94 |
+| [supabase/account-lifecycle/hosted.env.example](supabase/account-lifecycle/hosted.env.example) | 1–7 |
+| [supabase/account-lifecycle/supabase/config.toml](supabase/account-lifecycle/supabase/config.toml) | 1–55 |
+| [supabase/account-lifecycle/supabase/templates/confirmation.html](supabase/account-lifecycle/supabase/templates/confirmation.html) | 1–10 |
+| [tests/verify-account-lifecycle-client.mjs](tests/verify-account-lifecycle-client.mjs) | 1–130 |
+| [tests/verify-account-lifecycle-sql.mjs](tests/verify-account-lifecycle-sql.mjs) | 1–257 |
+| [tests/verify-account-lifecycle.mjs](tests/verify-account-lifecycle.mjs) | 1–671 |
+
+| Updated shared record | Changed lines in this delivery |
+|---|---|
+| [README.md](README.md) | 58–60, 62, 64, 86 |
+| [COURSE_MAP.md](COURSE_MAP.md) | 44–45, 67, 149–151, 195–197 |
+| [TOPIC_INVENTORY.md](TOPIC_INVENTORY.md) | 14, 131–133, 140, 142 |
+| [REVIEW.md](REVIEW.md) | 89–98 |
+| [SOURCES.md](SOURCES.md) | 94–96, 184–191 |
+| [PUBLICATION.md](PUBLICATION.md) | 13, 104–109, 116 |
+| [CURRICULUM_AUDIT.md](CURRICULUM_AUDIT.md) | 129–134 |
+| [VERIFICATION.md](VERIFICATION.md) | 3, 7–11, 20, 31–69 |
+| [labs/README.md](labs/README.md) | 7–8 |
+| [NEW_FILES.md](NEW_FILES.md) | 380–424 |

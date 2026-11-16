@@ -1,11 +1,14 @@
 # Verification record
 
-Status: draft. Initial SQL execution dated 2026-10-17 (Asia/Kolkata); documentation audit added 2026-10-19; foundation and query/data-handoff execution added 2026-10-20; native concurrency, migration and practical performance execution added 2026-10-21; PostgreSQL access-control execution and focused editorial revisions added 2026-10-26; collection-wide grounding revision added 2026-10-27. Catalog design and booking-transfer checks added 2026-11-02. Reliable writes checked 2026-11-02. Authenticated-access repository implementation and SQL-only checks added 2026-11-15; live verification remains pending.
+Status: draft. Initial SQL execution dated 2026-10-17 (Asia/Kolkata); documentation audit added 2026-10-19; foundation and query/data-handoff execution added 2026-10-20; native concurrency, migration and practical performance execution added 2026-10-21; PostgreSQL access-control execution and focused editorial revisions added 2026-10-26; collection-wide grounding revision added 2026-10-27. Catalog design and booking-transfer checks added 2026-11-02. Reliable writes checked 2026-11-02. Authenticated-access repository implementation and SQL-only checks added 2026-11-15; account-lifecycle repository implementation and offline checks added 2026-11-16. Live verification remains pending.
 
 | Check | Result |
 |---|---|
-| Embedded PostgreSQL execution, labs 01–32 | PASS, 496 assertions across 32 labs on PostgreSQL 18.6 / PGlite 0.5.10, repeated 2026-11-15 |
-| Authenticated-access SQL-only check, labs 33–35 | PASS, 71 assertions on PostgreSQL 18.6 / PGlite 0.5.10 with synthetic Auth tables/helper/claims (2026-11-15) |
+| Embedded PostgreSQL execution, labs 01–32 | PASS, 496 assertions across 32 labs on PostgreSQL 18.6 / PGlite 0.5.10, repeated 2026-11-16 |
+| Authenticated-access SQL-only check, labs 33–35 | PASS, 71 assertions on PostgreSQL 18.6 / PGlite 0.5.10 with synthetic Auth tables/helper/claims, repeated 2026-11-16 |
+| Account-lifecycle SQL-only check, labs 36–38 | PASS, 100 assertions on PostgreSQL 18.6 / PGlite 0.5.10 with synthetic Auth tables/helper/claims (2026-11-16) |
+| Account-lifecycle offline client check | PASS, 52 assertions with mocked fetch; no real Auth/API requests (2026-11-16) |
+| Account-lifecycle live integration | Pending: end-to-end verification of the 48-case OB/IN/SE matrix, including real provider/session/API observations, native schedules and mail execution |
 | Authenticated-access live integration | Pending: real Auth/JWT/API, independent sessions and HTTP-loss experiments have not run; hosted configuration contains placeholders |
 | Native local PostgreSQL 17.11 | PASS, 496 assertions across 32 labs, Windows x64, role course_author (2026-11-02) |
 | Independent concurrent sessions | PASS, 157 assertions in each suite order across labs 16, 17, 30, 31 and 32 on three connections to native PostgreSQL 17.11 (2026-11-02) |
@@ -14,7 +17,7 @@ Status: draft. Initial SQL execution dated 2026-10-17 (Asia/Kolkata); documentat
 | Local Docker PostgreSQL 17.11 | Not run; Docker is not installed on this host |
 | Hosted Supabase | MCP connected and project inventory read; no SQL run or project changed. No dedicated course project used; hosted verification remains open. |
 | Local Markdown links, reliable-writes package | PASS, all 966 local references in the 79 Markdown files of this batch and its baseline. The workspace checker also scanned two unrelated research documents (2026-11-02). |
-| Local Markdown links, current workspace excluding learning | PASS, 1,170 references in 103 Markdown files (2026-11-15). The unmodified full checker still rejects an existing thread:// link inside learning; that directory was left untouched. |
+| Local Markdown links, current workspace excluding learning | PASS, 1,359 references in 112 Markdown files (2026-11-16). The same checker was evaluated in memory with only learning excluded; its file is unchanged. The full checker rejects the pre-existing thread:// link in learning, which remains untouched. |
 | Editorial review | 27 lessons assessed on 2026-10-27 and grounding recorded for lessons 27–32 on 2026-11-02. Human comprehension remains untested. |
 | Actual human learner trials | Pending; automated execution of documented steps is not a human trial. |
 | Public publication | Not performed |
@@ -24,6 +27,45 @@ The embedded runtime tests SQL behavior only. It cannot establish Docker setup, 
 The six initial labs cover foreign-key failures, role validation and its update gap, derived values and stale copies, delete actions, deferred-check timing, and invoice failure rollback. The test cases also run every successful solution after a fresh setup and exercise setup reset twice.
 
 The Node caller in lab 32 exercises transaction retries and deliberately discards an acknowledged commit's result. HTTP transport, production authorization and deployments remain separate verification objectives. The table above gives current results and the dated sections preserve earlier runs.
+
+## Account-lifecycle — 2026-11-16
+
+Repository-only implementation of the [lesson specification](research/database-design/authenticated-access/Account%20lifecycle%20-%20research%20and%20lesson%20specification.md) adds three independent article/lab pairs, a separate fixture provisioner, request helpers, transfer seeds, dedicated future Supabase configuration and three checkers. The current course contains 39 articles (00–38) and 38 lab directories. No dependency, earlier SQL fixture, earlier runner or private learning file changed. No service was installed or started, no managed Auth/project operation was performed, and no files were staged, committed or pushed during this implementation.
+
+### Executed checks and their limits
+
+| Command or inspection | Observed result | Does not establish |
+|---|---|---|
+| `node tests/verify-account-lifecycle-sql.mjs` | 100 assertions passed with synthetic Auth rows/claims, repeated setup, scoped grants/RLS, profile rollback, invitation transitions, rejoin, old removal retries, retained receipts, transfer seeds, read-only and STABLE negative controls | Real identity, native concurrent sessions, Auth/API, signup mail or logout |
+| `node tests/verify-account-lifecycle-client.mjs` | 52 assertions passed for independent session objects, explicit logout scope, metadata request, schema/path boundaries, bounded retry, preserved key/ID and unknown-outcome handling | Provider wire behaviour, token verification or a deployed gateway |
+| `npm run test:embedded` | Earlier 496 assertions across labs 01–32 passed again | New lifecycle integration or new native evidence |
+| `node tests/verify-authenticated-access-sql.mjs` | Earlier 71 bounded assertions passed again | Live execution of lessons 33–35 |
+| `node --check` on seven new Node modules | Syntax passed, including the future live checker | Executed coverage of those live branches |
+
+The lifecycle SQL checker uses PGlite 0.5.10/PostgreSQL 18.6 on wasm32. It executes actual setup, solution and transfer files; the fixture helper's seed paths are also exercised through the in-memory adapter. Its account-trigger negative control uses temporary synthetic tables, never managed Auth tables. It verifies both composite grant scope and accepted membership references, and that earlier grants cannot authorize a new episode. The read-only/STABLE failures support the chosen locking/volatility rules, not the external HTTP transaction configuration.
+
+The final repository review checked all 36 changed files for whitespace/encoding and balanced Markdown tables/fences. Navigation passed 1,359 local references across 112 Markdown files outside `learning/`; the unmodified full command's known `thread://` failure is excluded only in memory, not repaired or hidden in the checker. SHA-256 comparisons verified that all four learning files retain their starting contents. The file inventory records all 26 new files and ten updated shared records with changed line locations.
+
+### Implemented future matrix
+
+The [live checker](tests/verify-account-lifecycle.mjs) maps the [48-case acceptance matrix](research/database-design/authenticated-access/Account%20lifecycle%20-%20research%20log.md#verification-matrix-for-later-implementation) as follows. These are implemented checks, not recorded live passes:
+
+| Matrix | Supplied checks | Remaining evidence |
+|---|---|---|
+| OB1–OB6, OB11 | Repair/replay, name preservation, failure after account commit, synthetic coupled-trigger rollback, membership preservation, ordinary caller and user-metadata controls | Auth/API execution; OB4 remains explicitly synthetic SQL, with no managed trigger experiment |
+| OB7–OB10 | Optional `--mail` signup, pre-confirmation denial, privately captured token verification, original-token expiry/reuse and repeated-signup reconciliation | Captured-mail execution; hosted delivery and human receipt remain separate |
+| OB12 | Student display repair without enrolment or another student's mutation | Live reference execution and unaided reader attempt |
+| IN1–IN6, IN8–IN9 | Scoped creation/replay/payload conflicts, owner/recipient/anonymous checks, acceptance/replay, expiry and cancellation | Auth/API and scoped administrator outcomes |
+| IN7, IN10–IN15, IN18 | Expiry after waiting; same/different-key accepts; controlled failure after membership insertion; cancellation/acceptance commit and rollback; removal versus pending acceptance in both orders | Native persistent workers with third-observer blocking evidence plus API controls |
+| IN16–IN17, IN19–IN21 | Removal, ineffective retained grant, fresh rejoin, old-removal retry, cross-store FK/private-write controls and discarded committed-result replay | Real requests and independent stored-state observations; response suppression is not a network-outage claim |
+| IN22 | Returning guest gets participation without the old confidential-file grant | Live transfer and unaided reader explanation |
+| SE1–SE6, SE10–SE13 | Two logins; genuine expiry; explicit local/global logout with scoped provider-session inspection; removal across old/fresh sessions; mixed users; exact retained receipt; metadata/private-write controls | Real provider/API validation and recorded configuration |
+| SE7–SE9 | Read-before-removal, removal-before-read and removal rollback | Two persistent SQL workers and third observer; native manually set claim context is labelled separately from login evidence |
+| SE14 | Remove ProjectA, preserve ProjectB and submitted work across two sessions and a fresh login | Live transfer and unaided reader attempt |
+
+The default integration command reports OB7–OB10 pending; `--mail` requires a designated captured-mail runtime and hidden terminal input. Runtime version/configuration records and verified leeway are mandatory. The checker never substitutes a local logout flag for provider rows, fabricates an expired JWT, deletes managed session rows or changes the public RPC signature to inject a failure. If session-row inspection is unavailable or gateway behaviour differs, that check remains unproven; resolve and record the runtime boundary instead of accepting an unexplained outcome.
+
+The [environment guide](supabase/account-lifecycle/README.md) provides exact future commands, private manifest/runtime-file handling and hosted placeholders. The new CLI configuration/template has been inspected as repository content, not started or validated by a running CLI. There is no hosted project selection or mail-delivery claim. Three unaided transfer attempts and author/new-reader editorial evidence remain publication gates.
 
 ## Authenticated-access — 2026-11-15
 

@@ -86,6 +86,16 @@ Suggested times: next study session, roughly one week later, roughly one month l
 
 These are draft learning tasks. Their SQL mechanisms have bounded execution evidence; live requests and unaided reader attempts remain pending.
 
+## Revisit account lifecycle
+
+| When | Predict before reading the answer | Check |
+|---|---|---|
+| Next session | Signup committed but profile creation failed. What survives, and how does a failing AFTER trigger in the signup transaction differ? | [Two failure boundaries](articles/36-onboarding-repair.md#a-failure-before-commit-is-different) |
+| About a week later | Alice rejoins as M2. A delayed retry removes old M1. Which invitation, membership and grant records may change? | [Old removal and new arrival](articles/37-membership-invitations.md#old-removal-must-not-remove-a-new-arrival) |
+| About a month later | Alice logs out locally, then loses one project membership. Compare both old tokens and a fresh login without deleting her submitted work. | [Two-project transfer](labs/38-sessions-and-access/README.md#independent-transfer) |
+
+Keep the prediction and first assistance for each independent student, guest and contractor exercise. Offline reference execution does not supply that reader evidence.
+
 ## Another setting for the transaction boundary
 
 A booking transaction creates a reservation and reduces the available-seat count. A constraint then rejects the reservation. Assume both writes are ordinary table writes in that same transaction. Predict which changes remain after rollback, then compare with the [invoice example](articles/06-transaction-boundaries.md).

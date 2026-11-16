@@ -126,6 +126,12 @@ Drafts 33–35 connect Auth identity, direct table authorization and authorized 
 
 The user chose repository-only work and hosted placeholders. The new SQL-only checker passed 71 assertions with synthetic claims, and the earlier 496 embedded assertions passed. The separate Auth/API/concurrency/transport checker is implemented but unexecuted. Earlier local access or concurrency evidence cannot be transferred to this new boundary. [Verification](VERIFICATION.md#authenticated-access--2026-11-15), hosted repetition and a real learner attempt remain separate gates.
 
+## Account-lifecycle implementation — 2026-11-16
+
+Drafts 36–38 add explicit post-login profile repair, known-account invitation acceptance with fresh membership episodes, and the distinction between logout, token expiry and current application admission. Each includes independent student, guest or contractor transfer practice. The [inventory](TOPIC_INVENTORY.md#identity-and-access) advances only the named A01/A02/A03/A10/A12 sub-outcomes; it does not claim that signup mail, account recovery, unknown-address invitations or the whole tenant lifecycle are complete.
+
+The implementation follows the committed lifecycle specification while leaving `learning/` and lessons 33–35 unchanged. Separate SQL and client checks run without a service. The live matrix implements provider requests, scoped administrator observations, captured-mail input and native worker/observer schedules, but execution remains pending under the repository-only decision. [Verification](VERIFICATION.md#account-lifecycle--2026-11-16) records exact results and the [publication queue](PUBLICATION.md#account-lifecycle-drafts--2026-11-16) preserves supported-environment and unaided-reader gates.
+
 ## Coverage acceptance
 
 - Each source-study objective above has a course destination; unresolved product choices remain comparative exercises.

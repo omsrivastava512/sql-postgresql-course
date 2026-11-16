@@ -10,7 +10,7 @@ The source-study objectives are a minimum baseline, documented in the [author au
 
 ## Current package
 
-The current collection has 36 lessons, 35 independent labs and 132 topic groups. The authenticated-access batch is a repository implementation with bounded SQL checks; its live Auth/API, session and hosted checks remain pending. Human learner trials, supported-environment checks and release work remain open.
+The current collection has 39 lessons, 38 independent labs and 132 topic groups. Authenticated-access drafts 33–35 and account-lifecycle drafts 36–38 are repository implementations with bounded SQL checks; the latter also has offline client tests. Live Auth/API, mail, session, native concurrency and hosted checks remain pending for these drafts. Human learner trials, supported-environment checks and release work remain open.
 
 The [first route](COURSE_MAP.md#the-first-route) remains usable now. The [beginner route](COURSE_MAP.md#the-beginner-route) connects the available foundations and identifies the missing steps. Existing numbers and URLs stay stable.
 
@@ -101,13 +101,19 @@ The user selected repository files only and hosted placeholders. Consequently, t
 
 Before publication, run the integration matrix on a designated disposable project and record actual database/Auth/API versions, roles, key types, JWT validation settings and observed outcomes. Repeat in a separate hosted project; replace placeholders privately. Preserve predictions and assistance points from a real reader's transfer attempt. Keep these gates open until their own evidence exists.
 
+## Account-lifecycle drafts — 2026-11-16
+
+Lessons [36](articles/36-onboarding-repair.md), [37](articles/37-membership-invitations.md) and [38](articles/38-sessions-and-access.md) implement the [approved specification](research/database-design/authenticated-access/Account%20lifecycle%20-%20research%20and%20lesson%20specification.md). Each has an article, independent setup/solution/transfer, request caller and explained lab. Separate fixture, SQL/client verification and future integration code preserve the earlier runners' scope. The dedicated configuration uses hosted placeholders and a captured-mail template for a later authorized run.
+
+Repository completion does not satisfy publication gates. Execute the 48-case lifecycle matrix with the supported runtime; distinguish manual captured mail from hosted delivery and human receipt. Record provider/API versions, configuration, scoped session observations and three-connection blocking evidence. Preserve unaided transfer attempts for the student, returning guest and contractor. Refresh, account linking, password recovery, unknown-email invitation delivery and broader tenancy remain future work.
+
 ## Later branches
 
 The query, concurrency, bounded migration, performance and access lessons have execution evidence, but no human learning-time or comprehension evidence. Have the author attempt them and record effort, help and wrong predictions before publication. Use that evidence when choosing further batches; do not equate passing reference SQL with mastery. Remaining work can be grouped as follows; these groups are scheduling units, not promises that one article covers each group:
 
 | Remaining group | Practical deliverable |
 |---|---|
-| Authenticated application access | Execute and refine drafts 33–35 on real Auth/API and hosted environments, then address account provisioning, email delivery and incomplete onboarding. The current fixture administratively confirms synthetic users. |
+| Authenticated application access | Execute and refine drafts 33–38 on real Auth/API and hosted environments, including captured-mail signup, incomplete onboarding, invitation races and session/removal comparisons. The current fixture administratively confirms synthetic users. |
 | Reliable application operations | Savepoint recovery, coordination with external effects and request-key expiry. Labs 30–32 have database/caller evidence; lab 35 adds actor-scoped recovery and a transport-fault checker whose live execution remains pending. |
 | Modelling and historical meaning | Extend the catalog batch to remaining relationship rules, type selection, price precedence, calendars and protected history. Choose an example where the change affects an observable business result. |
 | Targeted SQL/rule depth | Remaining useful JSON/array, recursive-query, generated-value, function/trigger-event and lifecycle-rule objectives, each tied to a concrete feature rather than engine internals. |
