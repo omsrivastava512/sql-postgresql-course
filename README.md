@@ -6,6 +6,35 @@ A standalone course about storing facts, asking questions, and understanding wha
 
 The examples use fictional applications. The first lessons use a clinic; the wider curriculum also uses shops, reservations, subscriptions, and shared workspaces. Everything needed for a lab is supplied here. You need no existing application, private notes, or medical knowledge.
 
+## Current state
+
+As of 2 December 2026, the repository contains **42 articles (00–41) and 41 labs (01–41)**. These are teaching materials with recorded checks; public publication and human learner trials remain pending.
+
+| Available material | The problem it teaches |
+|---|---|
+| 00–15: foundations and queries | Store valid facts, follow relationships, query and report without losing or double-counting data. |
+| 16–26: concurrency, migration, performance and access | Handle competing writes, add a field safely, investigate query work and limit database permissions. |
+| 27–32: shop design and reliable writes | Separate products from store offers, retain accepted prices, catch stale edits and recover a committed order's receipt. |
+| 33–35: authenticated-request drafts | Connect a signed-in person to the rows and receipts they may access. |
+| 36–38: account-lifecycle drafts | Repair incomplete profiles, accept invitations and distinguish logout from removing access. |
+| 39–41: safe V1-to-V2 database migration drafts | Keep old and new address formats agreeing, copy existing data safely, switch callers and retire the old format. |
+
+**What is tested:** the shared embedded suite covers 35 labs (01–32 and 39–41), with 504 assertions. Separate checks cover authenticated-access SQL, lifecycle SQL and mocked lifecycle requests; the focused migration checker has 127 checks. Earlier native PostgreSQL results cover labs 01–32. Real Auth/API, mail and session integration for 33–38, native concurrency for 39–41, and full deployment and recovery rehearsals remain pending. See the [verification record](VERIFICATION.md) for dates, environments and exact boundaries.
+
+**Proposed next:** lessons 42–44 on choosing a recovery point, restoring a backup into a fresh database and accounting for later orders without duplicate charges. These lessons and their specification are not written yet. A full deployment rehearsal should follow the recovery batch, combining migration, fallback and recovery. See the [publication queue](PUBLICATION.md#next-proposed-batch).
+
+## Where things live
+
+| Location | Purpose |
+|---|---|
+| [Articles](#available-lessons) in `articles/` | Short explanations, problem statements and learning outcomes. |
+| [Labs](labs/README.md) in `labs/` | Resettable exercises, setup SQL, reference solutions and independent tasks. Each numbered lab has its own README. |
+| [Research guides](#research-guides-and-experiments) in `research/` | Deeper investigations, lesson specifications, sources and experiment logs. Research coverage does not mean a lesson is implemented. |
+| [Verification record](VERIFICATION.md) and `tests/` | Recorded outcomes and executable checks; distinguish in-memory SQL, mocked requests and real services. |
+| [Supabase guides](supabase/README.md) and [lifecycle environment](supabase/account-lifecycle/README.md) | Instructions and fixtures for later disposable Auth/API checks; live verification remains pending. |
+
+**Resuming maintenance or handing off to an agent:** read this overview, the [course map](COURSE_MAP.md), [verification record](VERIFICATION.md) and [publication queue](PUBLICATION.md). Then follow the [authoring agreement](AUTHORING.md#keep-the-collection-connected) and the relevant lab or research guide. These describe the current work without requiring Git history. The private `learning/` study records are separate from course delivery and lesson completion.
+
 ## Choose a way in
 
 - **New to databases:** see the [beginner route](COURSE_MAP.md#the-beginner-route). It distinguishes available lessons from topics still to be written. The [SQL onramp](articles/00-reading-the-examples.md) and three foundation lessons are available now.
@@ -64,7 +93,7 @@ The examples use fictional applications. The first lessons use a clinic; the wid
 
 There are **42 lessons and 41 labs**. Drafts 33–38 cover authenticated requests and account lifecycle. Their SQL fixtures and offline callers have bounded verification; real Auth/API, mail and concurrent-session checks remain pending. Follow them after the local access-control and reliable-writes routes. Lessons 39–41 follow the shop from one address to an address book. Production migration, recovery and the capstone remain open. The [topic inventory](TOPIC_INVENTORY.md) records the evidence for each objective.
 
-The earlier 32-lab embedded suite and the separate authenticated-access/lifecycle checkers have their own dated results in the [verification record](VERIFICATION.md). Native checks for the earlier route do not establish the new fixtures' live Supabase, concurrency or reader outcomes. The [lifecycle environment guide](supabase/account-lifecycle/README.md) supports repository-only checks and later live verification without requiring a service for reading the lessons.
+The shared embedded suite now covers labs 01–32 and 39–41; the authenticated-access/lifecycle checkers remain separate. All have dated results in the [verification record](VERIFICATION.md). Native checks for the earlier route do not establish the new fixtures' live Supabase, concurrency or reader outcomes. The [lifecycle environment guide](supabase/account-lifecycle/README.md) supports repository-only checks and later live verification without requiring a service for reading the lessons.
 
 ## How the ideas connect
 

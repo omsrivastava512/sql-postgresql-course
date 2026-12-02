@@ -2,6 +2,8 @@
 
 Start with a question, then follow its connections. This map describes both available lessons and planned destinations. Article numbers are stable filenames, not a required study sequence.
 
+For the collection's current state, recent batches and verification limits, start with the [repository overview](README.md#current-state). The numbered articles currently run from 00 through 41. The [next proposed batch](PUBLICATION.md#next-proposed-batch), 42–44, concerns backup and recovery; its lessons and specification are not written yet.
+
 ## The beginner route
 
 The beginner and query/reporting routes now have lessons. Follow the foreign-key lesson before row identity, where references are used to build memberships. After row identity and joins, the catalog route below introduces dependencies and historical snapshots. Full type selection remains planned.
@@ -42,6 +44,8 @@ For reliable writes, start with [guarded edits](articles/30-conflicting-edits.md
 For authenticated requests, follow [request identity](articles/33-request-identity.md) → [allowed and denied requests](articles/34-authorized-requests.md) → [authorized receipt recovery](articles/35-authorized-replay.md). Bring roles, membership and privileged functions from labs 23–26; add accepted terms and request replay before lesson 35. Each lab has its own resettable tables and a changed-setting task. These drafts have bounded SQL evidence only. The [Supabase environment guide](supabase/README.md) and separate integration checker are supplied for later live verification; no running stack is needed to read the lessons or run the SQL-only check.
 
 Continue the authenticated route through [profile repair](articles/36-onboarding-repair.md) → [membership invitations](articles/37-membership-invitations.md) → [sessions and access](articles/38-sessions-and-access.md). First separate account creation from an incomplete display row, then create one authorized membership episode, then distinguish removing that episode from logging out. These independent fixtures use the [lifecycle environment](supabase/account-lifecycle/README.md); importing a shared caller does not require another lab's installed tables. SQL-only and offline client evidence is separate from pending live provider, mail and concurrency verification.
+
+For safe V1-to-V2 database migration, continue from [compatible change](articles/17-compatible-change.md) to [keeping both formats current](articles/39-synchronized-representations.md) → [copying and reconciling existing data](articles/40-migration-reconciliation.md) → [switching callers and retiring the old format](articles/41-retiring-old-contracts.md). Bring version checks from lesson 30 and accepted snapshots from lesson 29. The SQL exercises are available; native concurrency and a full deployment rehearsal remain pending. Backup and recovery should precede that full rehearsal so its failure scenarios have a recovery procedure.
 
 ## Apply the lessons in a research guide
 

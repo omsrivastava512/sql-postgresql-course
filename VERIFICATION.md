@@ -1,11 +1,11 @@
 # Verification record
 
-Status: draft. Initial SQL execution dated 2026-10-17 (Asia/Kolkata); documentation audit added 2026-10-19; foundation and query/data-handoff execution added 2026-10-20; native concurrency, migration and practical performance execution added 2026-10-21; PostgreSQL access-control execution and focused editorial revisions added 2026-10-26; collection-wide grounding revision added 2026-10-27. Catalog design and booking-transfer checks added 2026-11-02. Reliable writes checked 2026-11-02. Authenticated-access repository implementation and SQL-only checks added 2026-11-15; account-lifecycle repository implementation and offline checks added 2026-11-16. Live verification remains pending.
+Status: draft. Initial SQL execution dated 2026-10-17 (Asia/Kolkata); documentation audit added 2026-10-19; foundation and query/data-handoff execution added 2026-10-20; native concurrency, migration and practical performance execution added 2026-10-21; PostgreSQL access-control execution and focused editorial revisions added 2026-10-26; collection-wide grounding revision added 2026-10-27. Catalog design and booking-transfer checks added 2026-11-02. Reliable writes checked 2026-11-02. Authenticated-access repository implementation and SQL-only checks added 2026-11-15; account-lifecycle repository implementation and offline checks added 2026-11-16; schema-evolution embedded checks added 2026-11-24. Current summaries reconciled 2026-12-02; dated execution sections below retain their original scope. Live verification of the newer batches remains pending.
 
 | Check | Result |
 |---|---|
 | Schema evolution, labs 39–41 | [Embedded suite and walkthrough results](#schema-evolution), 2026-11-24. Native role connections and concurrent schedules await execution. |
-| Embedded PostgreSQL execution, labs 01–32 | PASS, 496 assertions across 32 labs on PostgreSQL 18.6 / PGlite 0.5.10, repeated 2026-11-16 |
+| Shared embedded PostgreSQL execution, labs 01–32 and 39–41 | PASS, 504 assertions across 35 labs on PostgreSQL 18.6 / PGlite 0.5.10 (2026-11-24); [schema-evolution record](#schema-evolution). Labs 33–38 have separate checkers. |
 | Authenticated-access SQL-only check, labs 33–35 | PASS, 71 assertions on PostgreSQL 18.6 / PGlite 0.5.10 with synthetic Auth tables/helper/claims, repeated 2026-11-16 |
 | Account-lifecycle SQL-only check, labs 36–38 | PASS, 100 assertions on PostgreSQL 18.6 / PGlite 0.5.10 with synthetic Auth tables/helper/claims (2026-11-16) |
 | Account-lifecycle offline client check | PASS, 52 assertions with mocked fetch; no real Auth/API requests (2026-11-16) |
@@ -17,8 +17,9 @@ Status: draft. Initial SQL execution dated 2026-10-17 (Asia/Kolkata); documentat
 | Restricted database logins | PASS: 157 assertions across labs 23–26 with 11 actual restricted logins, normal and reverse suite order; each suite and its cleanup also passed independently (2026-10-26) |
 | Local Docker PostgreSQL 17.11 | Not run; Docker is not installed on this host |
 | Hosted Supabase | MCP connected and project inventory read; no SQL run or project changed. No dedicated course project used; hosted verification remains open. |
+| Local Markdown links, documentation reconciliation | PASS, 1,482 references in 120 Markdown files excluding learning (2026-12-02). Evaluated the existing checker in memory with only its root resolution and learning exclusion adjusted; checker source unchanged. The full run still fails on the existing thread:// link in learning. |
 | Local Markdown links, reliable-writes package | PASS, all 966 local references in the 79 Markdown files of this batch and its baseline. The workspace checker also scanned two unrelated research documents (2026-11-02). |
-| Local Markdown links, current workspace excluding learning | PASS, 1,359 references in 112 Markdown files (2026-11-16). The same checker was evaluated in memory with only learning excluded; its file is unchanged. The full checker rejects the pre-existing thread:// link in learning, which remains untouched. |
+| Local Markdown links, account-lifecycle checkpoint excluding learning | PASS, 1,359 references in 112 Markdown files (2026-11-16). The same checker was evaluated in memory with only learning excluded; its file is unchanged. The full checker rejects the pre-existing thread:// link in learning, which remains untouched. |
 | Editorial review | 27 lessons assessed on 2026-10-27 and grounding recorded for lessons 27–32 on 2026-11-02. Human comprehension remains untested. |
 | Actual human learner trials | Pending; automated execution of documented steps is not a human trial. |
 | Public publication | Not performed |
@@ -28,6 +29,12 @@ The embedded runtime tests SQL behavior only. It cannot establish Docker setup, 
 The six initial labs cover foreign-key failures, role validation and its update gap, derived values and stale copies, delete actions, deferred-check timing, and invoice failure rollback. The test cases also run every successful solution after a fresh setup and exercise setup reset twice.
 
 The Node caller in lab 32 exercises transaction retries and deliberately discards an acknowledged commit's result. HTTP transport, production authorization and deployments remain separate verification objectives. The table above gives current results and the dated sections preserve earlier runs.
+
+## Documentation reconciliation — 2026-12-02
+
+Checked the current article/lab inventory, existing lab, environment and research READMEs, and the shared runner's case list. The collection has 42 articles (00–41), 41 numbered labs and 35 labs in the shared SQL suite (01–32 and 39–41). Updated the root overview, course route, lab runner scope, current verification summary and publication queue to agree. Lessons 42–44 remain a proposal; their specification and lesson files do not exist yet. The authoring agreement now explicitly checks the overview and affected READMEs before delivery.
+
+The full `node tests/check-links.mjs` run failed only on the pre-existing `thread://` reference in `learning/Full-Stack-Backend-Curriculum.md`. The scoped in-memory run passed 1,482 local references in 120 Markdown files. The checker and private learning files were not edited. Counts and navigation checks are documentation evidence, not a new SQL, Auth/API, native deployment or learner trial. The dated runtime results below are preserved.
 
 ## Schema evolution
 

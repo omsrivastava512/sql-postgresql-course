@@ -76,6 +76,8 @@ The [practical reference decisions](SOURCES.md#practical-course-reference-decisi
 Shared navigation is part of each lesson or research delivery. Before calling a change ready to commit, check the actual repository contents against these reader entry points:
 
 - Keep the README's lesson list, research index, counts and evidence summaries current when the available material changes. Link research reports and their logs; label interim experiments and pending integration explicitly.
+- Check the README's current-state overview and proposed next batch against the delivered files. A returning reader or agent must be able to find what exists, what is verified, what remains pending and where to continue without reading Git history. Do not present a proposal as an implemented lesson.
+- Inspect affected lab, environment and research READMEs in the same pass. Update changed setup, commands, scope or evidence limits; leave accurate guides unchanged. A pass does not need a cosmetic README edit when none of its facts changed.
 - Connect the new material to relevant lessons and related guides in the course map. Explain the connection instead of adding an unexplained link, and keep required prior knowledge separate from optional deeper reading.
 - Update affected coverage, source, verification, publication and file records when their facts change. Research breadth does not establish completed lesson coverage; preserve historical execution records with their original dates.
 - Check incoming and outgoing links, then run the navigation checker for the delivery. Technical checks and shared summaries must agree about what was executed and what remains pending.

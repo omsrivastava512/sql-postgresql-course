@@ -16,6 +16,18 @@ Schema evolution drafts [39](articles/39-synchronized-representations.md), [40](
 
 The [first route](COURSE_MAP.md#the-first-route) remains usable now. The [beginner route](COURSE_MAP.md#the-beginner-route) connects the available foundations and identifies the missing steps. Existing numbers and URLs stay stable.
 
+## Next proposed batch
+
+Lessons 42–44 are proposed, not implemented. Write their research specification first, using one shop incident with a backup, later accepted orders and an accidental deletion:
+
+| Proposed lesson | Plain-language question |
+|---|---|
+| 42: choose a recovery point | What does the backup contain, and what happened after it? |
+| 43: restore into a fresh database | Can we recover the saved facts, including each order's accepted address, and verify the restored database? |
+| 44: account for later orders | Which newer orders are missing, what independent evidence can recover them, and how do we avoid duplicate charges? |
+
+This follows the migration batch: after the address book accepts facts the old format cannot represent, reinstalling the old application is no longer a safe fallback. A full deployment rehearsal should follow backup and recovery, combining old/new application overlap, migration, cutover, failure and recovery. No specification, restore execution or deployment result is claimed by this proposal. Existing live integration and reader gates remain open; authoring the next batch does not satisfy them.
+
 ## First foundation batch
 
 Written 2026-10-20 using the existing article/lab structure. Embedded execution passed; supported-environment and reader trials remain release gates. An article may publish independently once its own checks pass.
