@@ -10,7 +10,9 @@ The source-study objectives are a minimum baseline, documented in the [author au
 
 ## Current package
 
-The current collection has 39 lessons, 38 independent labs and 132 topic groups. Authenticated-access drafts 33–35 and account-lifecycle drafts 36–38 are repository implementations with bounded SQL checks; the latter also has offline client tests. Live Auth/API, mail, session, native concurrency and hosted checks remain pending for these drafts. Human learner trials, supported-environment checks and release work remain open.
+The current collection has 42 lessons, 41 independent labs and 132 topic groups. Authenticated-access drafts 33–35 and account-lifecycle drafts 36–38 are repository implementations with bounded SQL checks; the latter also has offline client tests. Live Auth/API, mail, session, native concurrency and hosted checks remain pending for these drafts. Human learner trials, supported-environment checks and release work remain open.
+
+Schema evolution drafts [39](articles/39-synchronized-representations.md), [40](articles/40-migration-reconciliation.md), [41](articles/41-retiring-old-contracts.md) have independent labs, reference solutions, transfers and embedded checks. Before publication, run the native schedules and ask a reader to diagnose a wrong-but-equal row count and name the last reversible phase. [Verification](VERIFICATION.md#schema-evolution)
 
 The [first route](COURSE_MAP.md#the-first-route) remains usable now. The [beginner route](COURSE_MAP.md#the-beginner-route) connects the available foundations and identifies the missing steps. Existing numbers and URLs stay stable.
 

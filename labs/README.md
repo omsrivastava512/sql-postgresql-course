@@ -6,6 +6,8 @@ Labs 01–22 offer local PostgreSQL and dedicated Supabase learning-project rout
 
 Account-lifecycle drafts [36](36-onboarding-repair/README.md), [37](37-membership-invitations/README.md) and [38](38-sessions-and-access/README.md) continue the authenticated route with independent fixtures. Use their separate [environment guide](../supabase/account-lifecycle/README.md). Repository-only checks are `node tests/verify-account-lifecycle-sql.mjs` and `node tests/verify-account-lifecycle-client.mjs`; the future live checker is `node --env-file=.env.account-lifecycle tests/verify-account-lifecycle.mjs`, with `--mail` for hidden-input captured-mail scenarios. Live execution remains pending.
 
+Labs [39](39-synchronized-representations/README.md), [40](40-migration-reconciliation/README.md), [41](41-retiring-old-contracts/README.md) use independent shop schemas. Run `node tests/verify-schema-evolution.mjs --embedded` for the in-memory route. The native mode `--database` uses a separately supplied disposable PostgreSQL administrator connection in `COURSE_DATABASE_URL`. Native execution is pending. Each setup resets its numbered schema and uses dedicated roles. Each transfer resets its own named schema.
+
 ## Local PostgreSQL with Docker
 
 Install Docker and start its engine. From a terminal, create this disposable database:

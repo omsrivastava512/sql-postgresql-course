@@ -422,3 +422,30 @@ Three independent article/lab pairs add profile repair, recipient-bound invitati
 | [VERIFICATION.md](VERIFICATION.md) | 3, 7–11, 20, 31–69 |
 | [labs/README.md](labs/README.md) | 7–8 |
 | [NEW_FILES.md](NEW_FILES.md) | 380–424 |
+
+## Safe schema evolution · 24 November 2026
+
+| Lesson | Article | Independent lab files |
+|---|---|---|
+| 39 | [Article](articles/39-synchronized-representations.md) | [README.md](labs/39-synchronized-representations/README.md), [setup.sql](labs/39-synchronized-representations/setup.sql), [solution.sql](labs/39-synchronized-representations/solution.sql), [transfer.sql](labs/39-synchronized-representations/transfer.sql) |
+| 40 | [Article](articles/40-migration-reconciliation.md) | [README.md](labs/40-migration-reconciliation/README.md), [setup.sql](labs/40-migration-reconciliation/setup.sql), [solution.sql](labs/40-migration-reconciliation/solution.sql), [transfer.sql](labs/40-migration-reconciliation/transfer.sql) |
+| 41 | [Article](articles/41-retiring-old-contracts.md) | [README.md](labs/41-retiring-old-contracts/README.md), [setup.sql](labs/41-retiring-old-contracts/setup.sql), [solution.sql](labs/41-retiring-old-contracts/solution.sql), [transfer.sql](labs/41-retiring-old-contracts/transfer.sql), [migration.mjs](labs/41-retiring-old-contracts/migration.mjs) |
+
+The [focused checker](tests/verify-schema-evolution.mjs) covers the caller and phase matrix. [Static cases](tests/cases.json) exercise all three labs in the common reset and solution runner. The batch also updates course navigation (README, COURSE_MAP and labs/README), the curriculum audit, topic inventory, source notebook, review prompts, publication queue, verification record and this file register.
+
+| New files (all lines) | Lines in file order |
+|---|---|
+| Articles 39, 40, 41 | 1–27, 1–23, 1–29 |
+| Lab 39 README, setup, solution, transfer | 1–81, 1–271, 1–3, 1–18 |
+| Lab 40 README, setup, solution, transfer | 1–79, 1–272, 1–59, 1–11 |
+| Lab 41 README, setup, solution, transfer, migration helper | 1–81, 1–404, 1–117, 1–13, 1–31 |
+| tests/verify-schema-evolution.mjs | 1–359 |
+
+| Updated files | Changed lines in this batch |
+|---|---|
+| README.md, labs/README.md | 61–63, 65, 91 and 9–10 respectively |
+| COURSE_MAP.md, CURRICULUM_AUDIT.md | 56, 72, 154–156 and 135–138 respectively |
+| PUBLICATION.md, REVIEW.md | 13–15 and 96–98, 122 respectively |
+| SOURCES.md, TOPIC_INVENTORY.md | 97–99 and 174–175 respectively |
+| VERIFICATION.md, tests/cases.json | 7, 32–50 and 6257–6356 respectively |
+| NEW_FILES.md | 425 through the end of this register |

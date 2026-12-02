@@ -6254,6 +6254,106 @@
         ]
       }
     ]
+  },
+  {
+    "lab": "39-synchronized-representations",
+    "steps": [
+      {
+        "error": "P0001",
+        "sql": "SELECT * FROM course_schema39.v2_get_default(1)"
+      },
+      {
+        "script": "solution.sql"
+      },
+      {
+        "sql": "SELECT * FROM course_schema39.v1_set_default(3,1,NULL)"
+      },
+      {
+        "query": "SELECT address_text,revision::int FROM course_schema39.customer_addresses WHERE customer_id=3",
+        "rows": [
+          {
+            "address_text": null,
+            "revision": 2
+          }
+        ]
+      }
+    ],
+    "solution": [
+      {
+        "query": "SELECT phase,epoch::int FROM course_schema39.migration_state",
+        "rows": [
+          {
+            "phase": "expanded",
+            "epoch": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "lab": "40-migration-reconciliation",
+    "steps": [
+      {
+        "script": "solution.sql"
+      },
+      {
+        "sql": "UPDATE course_schema40.customer_addresses SET revision=2 WHERE customer_id=4"
+      },
+      {
+        "query": "SELECT customer_id::int,problem FROM course_schema40.reconcile_defaults()",
+        "rows": [
+          {
+            "customer_id": 4,
+            "problem": "revision_mismatch"
+          }
+        ]
+      }
+    ],
+    "solution": [
+      {
+        "query": "SELECT count(*)::int AS discrepancies FROM course_schema40.reconcile_defaults()",
+        "rows": [
+          {
+            "discrepancies": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "lab": "41-retiring-old-contracts",
+    "steps": [
+      {
+        "script": "solution.sql"
+      },
+      {
+        "sql": "DELETE FROM course_schema41.customer_addresses WHERE customer_id=3"
+      },
+      {
+        "sql": "SELECT * FROM course_schema41.advance('first-read',1,'new_reads')",
+        "error": "P0001"
+      },
+      {
+        "query": "SELECT phase,epoch::int FROM course_schema41.migration_state",
+        "rows": [
+          {
+            "phase": "expanded",
+            "epoch": 1
+          }
+        ]
+      }
+    ],
+    "solution": [
+      {
+        "query": "SELECT phase,epoch::int FROM course_schema41.migration_state",
+        "rows": [
+          {
+            "phase": "expanded",
+            "epoch": 1
+          }
+        ]
+      }
+    ]
   }
 ]
 

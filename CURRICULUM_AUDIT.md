@@ -132,6 +132,10 @@ Drafts 36–38 add explicit post-login profile repair, known-account invitation 
 
 The implementation follows the committed lifecycle specification while leaving `learning/` and lessons 33–35 unchanged. Separate SQL and client checks run without a service. The live matrix implements provider requests, scoped administrator observations, captured-mail input and native worker/observer schedules, but execution remains pending under the repository-only decision. [Verification](VERIFICATION.md#account-lifecycle--2026-11-16) records exact results and the [publication queue](PUBLICATION.md#account-lifecycle-drafts--2026-11-16) preserves supported-environment and unaided-reader gates.
 
+## Schema evolution implementation — 2026-11-24
+
+Lessons 39–41 extend the additive migration in lesson 17 to representation replacement. O07 gains resumable cross-table copying and value reconciliation. O08 gains a controlled caller handoff, fallback and committed column removal. The three changed-setting exercises use tickets, device thresholds and invoice recipients. O15 restoration remains a separate objective. [Execution evidence](VERIFICATION.md#schema-evolution)
+
 ## Coverage acceptance
 
 - Each source-study objective above has a course destination; unresolved product choices remain comparative exercises.

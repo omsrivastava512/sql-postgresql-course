@@ -93,6 +93,9 @@ These are draft learning tasks. Their SQL mechanisms have bounded execution evid
 | Next session | Signup committed but profile creation failed. What survives, and how does a failing AFTER trigger in the signup transaction differ? | [Two failure boundaries](articles/36-onboarding-repair.md#a-failure-before-commit-is-different) |
 | About a week later | Alice rejoins as M2. A delayed retry removes old M1. Which invitation, membership and grant records may change? | [Old removal and new arrival](articles/37-membership-invitations.md#old-removal-must-not-remove-a-new-arrival) |
 | About a month later | Alice logs out locally, then loses one project membership. Compare both old tokens and a fresh login without deleting her submitted work. | [Two-project transfer](labs/38-sessions-and-access/README.md#independent-transfer) |
+| Next session | Both checkouts accept edits. Which row should a rejected target write leave behind? | [Transfer and feedback](labs/39-synchronized-representations/README.md#independent-transfer) |
+| About a week later | Two threshold rows exist for two devices. How can both values be wrong? | [Transfer and feedback](labs/40-migration-reconciliation/README.md#independent-transfer) |
+| About a month later | A customer adds a second invoice recipient. Which recovery options preserve it? | [Transfer and feedback](labs/41-retiring-old-contracts/README.md#independent-transfer) |
 
 Keep the prediction and first assistance for each independent student, guest and contractor exercise. Offline reference execution does not supply that reader evidence.
 
@@ -116,7 +119,7 @@ These become useful after their lessons are written. They are authoring commitme
 | Authenticated application access | A browser and SQL editor return different rows for the same query. Which identities and access paths must be traced? | Verify the token/request boundary, execution role, grants, policies and any privileged helper; local database-role tests alone do not establish this integration. |
 | Deeper data history | Reconstruct which accounts were active at the end of an old month. | A current active flag is insufficient; historical state needs its own representation. |
 | Further performance and recovery | Production latency rises while local plans look similar, and an accidental deletion also occurs. Which evidence answers each problem? | Investigate deployed workload/connection timing; prove fresh-target restoration separately from rollback. |
-| Further evolution and integration | Replace and eventually remove an old field while deployed callers overlap. | Extend the additive lab to read/write transitions, removal evidence and an API recovery path. |
+| Further evolution and integration | The shop passed the database cutover, but an overnight worker still uses a cached column list. | Inventory deployed processes and queues and test them through the observation window. [Local cutover rehearsal](labs/41-retiring-old-contracts/README.md) |
 
 ## Transfer problem
 

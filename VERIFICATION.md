@@ -4,6 +4,7 @@ Status: draft. Initial SQL execution dated 2026-10-17 (Asia/Kolkata); documentat
 
 | Check | Result |
 |---|---|
+| Schema evolution, labs 39–41 | [Embedded suite and walkthrough results](#schema-evolution), 2026-11-24. Native role connections and concurrent schedules await execution. |
 | Embedded PostgreSQL execution, labs 01–32 | PASS, 496 assertions across 32 labs on PostgreSQL 18.6 / PGlite 0.5.10, repeated 2026-11-16 |
 | Authenticated-access SQL-only check, labs 33–35 | PASS, 71 assertions on PostgreSQL 18.6 / PGlite 0.5.10 with synthetic Auth tables/helper/claims, repeated 2026-11-16 |
 | Account-lifecycle SQL-only check, labs 36–38 | PASS, 100 assertions on PostgreSQL 18.6 / PGlite 0.5.10 with synthetic Auth tables/helper/claims (2026-11-16) |
@@ -27,6 +28,25 @@ The embedded runtime tests SQL behavior only. It cannot establish Docker setup, 
 The six initial labs cover foreign-key failures, role validation and its update gap, derived values and stale copies, delete actions, deferred-check timing, and invoice failure rollback. The test cases also run every successful solution after a fresh setup and exercise setup reset twice.
 
 The Node caller in lab 32 exercises transaction retries and deliberately discards an acknowledged commit's result. HTTP transport, production authorization and deployments remain separate verification objectives. The table above gives current results and the dated sections preserve earlier runs.
+
+## Schema evolution
+
+24 November 2026. Drafts 39–41 implement the shop-address sequence in the [lesson specification](research/database-design/schema-evolution/Schema%20evolution%20-%20research%20and%20lesson%20specification.md). The batch uses independent schemas and the existing PGlite and pg packages.
+
+| Executed check | Observed result |
+|---|---|
+| `npm run test:embedded` | 504 assertions passed across 35 labs (01–32 and 39–41) with each setup run twice and each solution run from fresh setup. |
+| `node tests/verify-schema-evolution.mjs --embedded` | 127 checks passed using PGlite 0.5.10, PostgreSQL 18.6. The checker calls the actual SQL functions and transition helper, switches to the fixture roles, and runs all three transfer fixtures. |
+| Learner walkthroughs | All 17 SQL code blocks from the three lab READMEs ran in memory in document order with the indicated setup, solution and transfer steps. Observed the expected role/phase, constraint and dependent-view failures. |
+
+| Specification cases | Evidence and boundary |
+|---|---|
+| SE01–04, SE18 | Exercised V1/V2 calls in every phase, rejected direct table access and cross-version calls, copied a cleared default, and rolled back the originating edit on target failure. The foreground bridge ran while the copier was idle. Foreground latency and load measurements remain open. |
+| SE05–10 | Exercised rollback and resume, repeated batches, inserts above the high-water mark and behind the cursor, same-count swapped values, a missing default, bad revision, duplicate mapping, orphan and premature named slot. A currently locked source conflicting with its target aborted the batch. SE06/07 lock waits require the native schedules. |
+| SE11–15 | Observed both fallback edges, rejected old callers, mirror failure rollback, replay after later steps, dependency-blocked DROP, retry, post-retirement reads and writes, and order 501's unchanged snapshot. Actual fleet drain, timeouts on another backend and lost network replies remain unverified. |
+| SE16–17 | Supplied separate recovery questions and independently runnable ticket, threshold and recipient transfers with answers. Human retrieval and comprehension trials remain pending. |
+
+The native entry point is `node tests/verify-schema-evolution.mjs --database` with `COURSE_DATABASE_URL` for a disposable administrator-controlled PostgreSQL database. It creates transient restricted test logins and runs N1–N4 with two worker connections and an observer. The observer checks blocking PIDs before releasing a transaction. This mode has not been run. Hosted execution, deployment observation, performance measurement and backup restoration have no new evidence in this batch.
 
 ## Account-lifecycle — 2026-11-16
 
