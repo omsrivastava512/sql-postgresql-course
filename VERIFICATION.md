@@ -4,6 +4,7 @@ Status: draft. Initial SQL execution dated 2026-10-17 (Asia/Kolkata); documentat
 
 | Check | Result |
 |---|---|
+| Backup and recovery research, planned lessons 42–44 | [Specification](research/database-design/backup-and-recovery/Backup%20and%20recovery%20-%20research%20and%20lesson%20specification.md) and [research log](research/database-design/backup-and-recovery/Backup%20and%20recovery%20-%20research%20log.md) finished (2026-12-03). Lesson implementation, native PostgreSQL 17 dump-and-restore drill and reader trials pending; expected results are acceptance criteria. |
 | Schema evolution, labs 39–41 | [Embedded suite and walkthrough results](#schema-evolution), 2026-11-24. Native role connections and concurrent schedules await execution. |
 | Shared embedded PostgreSQL execution, labs 01–32 and 39–41 | PASS, 504 assertions across 35 labs on PostgreSQL 18.6 / PGlite 0.5.10 (2026-11-24); [schema-evolution record](#schema-evolution). Labs 33–38 have separate checkers. |
 | Authenticated-access SQL-only check, labs 33–35 | PASS, 71 assertions on PostgreSQL 18.6 / PGlite 0.5.10 with synthetic Auth tables/helper/claims, repeated 2026-11-16 |
@@ -29,6 +30,12 @@ The embedded runtime tests SQL behavior only. It cannot establish Docker setup, 
 The six initial labs cover foreign-key failures, role validation and its update gap, derived values and stale copies, delete actions, deferred-check timing, and invoice failure rollback. The test cases also run every successful solution after a fresh setup and exercise setup reset twice.
 
 The Node caller in lab 32 exercises transaction retries and deliberately discards an acknowledged commit's result. HTTP transport, production authorization and deployments remain separate verification objectives. The table above gives current results and the dated sections preserve earlier runs.
+
+## Backup and recovery research handoff — 2026-12-03
+
+The specification and companion research log for planned lessons 42–44 are complete. The publication queue, README, course map and objective O15 now link the research and distinguish it from implementation. The collection still has 42 articles (00–41) and 41 labs (01–41). The fictional timeline predicts only order 501 in the morning archive; later reconciliation should recover one order 502 from matching receipt and captured-charge evidence without issuing a charge request. These are future pass conditions, not executed database or payment results.
+
+Lesson implementation, the native PostgreSQL 17 dump-and-restore drill, offline reconciliation execution and reader trials remain pending. The research log records the source checks and earlier navigation check. The handoff check passed 1,515 local links in 122 Markdown files with learning excluded; the full checker still rejects the existing thread:// link in learning. The checker, private learning files and both finished research documents are unchanged. This documentation handoff adds no runtime verification; dated execution records below keep their original scope.
 
 ## Documentation reconciliation — 2026-12-02
 

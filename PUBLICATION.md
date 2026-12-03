@@ -18,7 +18,7 @@ The [first route](COURSE_MAP.md#the-first-route) remains usable now. The [beginn
 
 ## Next proposed batch
 
-Lessons 42–44 are proposed, not implemented. Write their research specification first, using one shop incident with a backup, later accepted orders and an accidental deletion:
+The [lesson specification](research/database-design/backup-and-recovery/Backup%20and%20recovery%20-%20research%20and%20lesson%20specification.md) and [companion research log](research/database-design/backup-and-recovery/Backup%20and%20recovery%20-%20research%20log.md) for lessons 42–44 are finished (3 December 2026). They follow one fictional shop incident with a backup, later accepted orders and an accidental deletion. **Lesson implementation, the native PostgreSQL 17 dump-and-restore drill, and reader trials remain pending.**
 
 | Proposed lesson | Plain-language question |
 |---|---|
@@ -26,7 +26,7 @@ Lessons 42–44 are proposed, not implemented. Write their research specificatio
 | 43: restore into a fresh database | Can we recover the saved facts, including each order's accepted address, and verify the restored database? |
 | 44: account for later orders | Which newer orders are missing, what independent evidence can recover them, and how do we avoid duplicate charges? |
 
-This follows the migration batch: after the address book accepts facts the old format cannot represent, reinstalling the old application is no longer a safe fallback. A full deployment rehearsal should follow backup and recovery, combining old/new application overlap, migration, cutover, failure and recovery. No specification, restore execution or deployment result is claimed by this proposal. Existing live integration and reader gates remain open; authoring the next batch does not satisfy them.
+This follows the migration batch: after the address book accepts facts the old format cannot represent, reinstalling the old application is no longer a safe fallback. Next, implement the articles and independent fixtures against the specification's pass conditions; expected rows are acceptance criteria, not observed restore or reconciliation results. A full deployment rehearsal should follow backup and recovery, combining old/new application overlap, migration, cutover, failure and recovery. Existing live integration and reader gates remain open; completing research does not satisfy them.
 
 ## First foundation batch
 

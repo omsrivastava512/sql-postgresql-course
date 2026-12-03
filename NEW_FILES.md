@@ -449,3 +449,14 @@ The [focused checker](tests/verify-schema-evolution.mjs) covers the caller and p
 | SOURCES.md, TOPIC_INVENTORY.md | 97–99 and 174–175 respectively |
 | VERIFICATION.md, tests/cases.json | 7, 32–50 and 6257–6356 respectively |
 | NEW_FILES.md | 425 through the end of this register |
+
+## Backup and recovery research · 3 December 2026
+
+This delivery adds two research documents and updates six shared records. It implements no new article, lab, restore drill or reader trial; the collection remains at 42 articles and 41 labs.
+
+| New file | Purpose |
+|---|---|
+| [Lesson specification](research/database-design/backup-and-recovery/Backup%20and%20recovery%20-%20research%20and%20lesson%20specification.md) | Fictional incident timeline, prerequisites, worked examples, independent transfers and pass conditions for planned lessons 42–44. |
+| [Research log](research/database-design/backup-and-recovery/Backup%20and%20recovery%20-%20research%20log.md) | Source register, evidence cross-check and pending native restore, reconciliation and reader verification. |
+
+Updated shared records: README.md and COURSE_MAP.md link the finished research; PUBLICATION.md identifies implementation as the next step; TOPIC_INVENTORY.md keeps O15 planned while linking its specification; VERIFICATION.md records the research-only handoff; NEW_FILES.md lists this delivery. Private learning records, runtime code, fixtures and prior research are unchanged.

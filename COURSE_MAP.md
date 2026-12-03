@@ -2,7 +2,7 @@
 
 Start with a question, then follow its connections. This map describes both available lessons and planned destinations. Article numbers are stable filenames, not a required study sequence.
 
-For the collection's current state, recent batches and verification limits, start with the [repository overview](README.md#current-state). The numbered articles currently run from 00 through 41. The [next proposed batch](PUBLICATION.md#next-proposed-batch), 42–44, concerns backup and recovery; its lessons and specification are not written yet.
+For the collection's current state, recent batches and verification limits, start with the [repository overview](README.md#current-state). The numbered articles currently run from 00 through 41. The specification and research log for planned lessons 42–44 are finished and follow the shop through backup and recovery. Lesson implementation, the native restore drill and reader trials are pending. [Lesson specification](research/database-design/backup-and-recovery/Backup%20and%20recovery%20-%20research%20and%20lesson%20specification.md) · [Research log](research/database-design/backup-and-recovery/Backup%20and%20recovery%20-%20research%20log.md) · [Publication queue](PUBLICATION.md#next-proposed-batch)
 
 ## The beginner route
 
@@ -58,6 +58,7 @@ The [research collection](README.md#research-guides-and-experiments) develops lo
 - **Signed-in application requests:** read the [authenticated-access design](research/database-design/authenticated-access/Authenticated%20access%20-%20research%20and%20batch%20recommendation.md) and [implementation/lifecycle decisions](research/database-design/authenticated-access/Authenticated%20access%20-%20implementation%20decisions%20and%20lifecycle%20research.md) alongside lessons 33–35. The lesson files now implement the researched route, while live Auth/API, native concurrency, hosted and reader verification remain pending.
 
 - **Replacing a live data structure:** build on [compatible change](articles/17-compatible-change.md), [version checks](articles/30-conflicting-edits.md) and [accepted snapshots](articles/29-order-snapshots.md) with the [schema-evolution specification](research/database-design/schema-evolution/Schema%20evolution%20-%20research%20and%20lesson%20specification.md) and [research log](research/database-design/schema-evolution/Schema%20evolution%20-%20research%20log.md). Work through [39](articles/39-synchronized-representations.md) → [40](articles/40-migration-reconciliation.md) → [41](articles/41-retiring-old-contracts.md) to synchronize the two copies, check each default and retire the original column.
+- **Recovering after a committed deletion (planned 42–44).** Once lesson 41’s shop accepts multiple addresses, which orders could it recover from a morning dump? Predict the snapshot in 42, verify the restored rows in 43, then use a surviving receipt and charge record to account for the later order in 44. [Lesson specification](research/database-design/backup-and-recovery/Backup%20and%20recovery%20-%20research%20and%20lesson%20specification.md) · [Research log](research/database-design/backup-and-recovery/Backup%20and%20recovery%20-%20research%20log.md)
 
 ## The wider course
 
