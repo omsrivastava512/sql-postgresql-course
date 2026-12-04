@@ -40,5 +40,5 @@ On 3 December 2026, the three briefs were checked against the event times, order
 | Check | Status | Evidence to collect |
 |---|---|---|
 | Native PostgreSQL 17 dump and restore | **Pending** | Record server and client versions. Take a custom dump of the disposable shop with 501 committed. Record the snapshot boundary and the later commit of 502 independently of the dump’s finish time. Keep the archive listing, fresh target identity, restore exit and exact result rows. Repeat the comparisons against the same-count wrong-address copy and retain its failure. |
-| Offline payment reconciliation exercise | **Pending lesson implementation** | Record the local rows after each pass and the simulated provider request log. For missing and conflicting receipts, retain the unresolved reason and verify zero created orders and charge links. |
+| Offline payment reconciliation exercise | **Executed 4 December 2026** | [Recorded results](../../../VERIFICATION.md#backup-and-recovery) include both passes, unresolved reasons and the simulated charge-request count. |
 | Reader trials for 42, 43 and 44 | **Pending** | Before showing feedback, collect the reader’s timeline and WAL explanation, their restore verdict with the mismatching field, and their decisions on the three workshop payment cases. Record any hint needed separately from the unaided result. |

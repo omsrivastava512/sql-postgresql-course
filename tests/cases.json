@@ -6354,6 +6354,609 @@
         ]
       }
     ]
+  },
+  {
+    "lab": "42-recovery-point",
+    "steps": [
+      {
+        "script": "solution.sql"
+      },
+      {
+        "script": "transfer.sql"
+      },
+      {
+        "query": "SELECT booking FROM bookings WHERE committed_at < TIME '12:00'",
+        "rows": [
+          {
+            "booking": "A"
+          }
+        ]
+      },
+      {
+        "query": "SELECT booking FROM bookings WHERE started_at < TIME '12:00' ORDER BY booking",
+        "rows": [
+          {
+            "booking": "A"
+          },
+          {
+            "booking": "B"
+          }
+        ]
+      }
+    ],
+    "solution": [
+      {
+        "query": "SELECT * FROM recovery_points ORDER BY boundary,order_id",
+        "rows": [
+          {
+            "boundary": "both orders deleted",
+            "order_id": 501
+          },
+          {
+            "boundary": "both orders deleted",
+            "order_id": 502
+          },
+          {
+            "boundary": "snapshot",
+            "order_id": 501
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "lab": "43-verifying-a-restore",
+    "steps": [
+      {
+        "script": "solution.sql"
+      },
+      {
+        "sql": "UPDATE accepted_orders SET accepted_delivery_address='30 Cedar Lane' WHERE order_id=501"
+      },
+      {
+        "query": "SELECT count(*)::int AS orders FROM accepted_orders",
+        "rows": [
+          {
+            "orders": 1
+          }
+        ]
+      },
+      {
+        "sql": "SELECT course_recovery43.verify_snapshot()",
+        "error": "P0001"
+      },
+      {
+        "reset": true
+      },
+      {
+        "script": "solution.sql"
+      },
+      {
+        "sql": "UPDATE customer_addresses SET address_text='2 Old Wharf' WHERE address_key='work'"
+      },
+      {
+        "sql": "SELECT course_recovery43.verify_snapshot()",
+        "error": "P0001"
+      },
+      {
+        "reset": true
+      },
+      {
+        "script": "solution.sql"
+      },
+      {
+        "sql": "INSERT INTO accepted_orders VALUES (502,1,'8 Market Square')"
+      },
+      {
+        "sql": "SELECT course_recovery43.verify_snapshot()",
+        "error": "P0001"
+      },
+      {
+        "script": "transfer.sql"
+      },
+      {
+        "query": "SELECT booking_id,accepted_fee_inr,current_fee_inr FROM bookings CROSS JOIN listing",
+        "rows": [
+          {
+            "booking_id": "W7",
+            "accepted_fee_inr": 800,
+            "current_fee_inr": 850
+          }
+        ]
+      },
+      {
+        "sql": "UPDATE bookings SET accepted_fee_inr=850"
+      },
+      {
+        "query": "SELECT booking_id FROM bookings WHERE accepted_fee_inr<>800",
+        "rows": [
+          {
+            "booking_id": "W7"
+          }
+        ]
+      }
+    ],
+    "solution": [
+      {
+        "query": "SELECT * FROM accepted_orders",
+        "rows": [
+          {
+            "order_id": 501,
+            "customer_id": 1,
+            "accepted_delivery_address": "2 Old Wharf"
+          }
+        ]
+      },
+      {
+        "query": "SELECT * FROM customer_addresses ORDER BY address_key",
+        "rows": [
+          {
+            "customer_id": 1,
+            "address_key": "default",
+            "address_text": "30 Cedar Lane"
+          },
+          {
+            "customer_id": 1,
+            "address_key": "work",
+            "address_text": "8 Market Square"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "lab": "44-recovering-a-paid-order",
+    "steps": [
+      {
+        "script": "solution.sql"
+      },
+      {
+        "query": "SELECT reconcile('ch_shop_502') AS outcome",
+        "rows": [
+          {
+            "outcome": "already recovered"
+          }
+        ]
+      },
+      {
+        "query": "SELECT order_id,destination FROM orders ORDER BY order_id",
+        "rows": [
+          {
+            "order_id": "501",
+            "destination": "2 Old Wharf"
+          },
+          {
+            "order_id": "502",
+            "destination": "8 Market Square"
+          }
+        ]
+      },
+      {
+        "query": "SELECT * FROM orders WHERE order_id='502'",
+        "rows": [
+          {
+            "order_id": "502",
+            "customer_id": 1,
+            "destination": "8 Market Square",
+            "sku": "TEA",
+            "quantity": 2,
+            "unit_amount": 1200,
+            "total": 2400,
+            "currency": "inr"
+          }
+        ]
+      },
+      {
+        "query": "SELECT * FROM payment_links",
+        "rows": [
+          {
+            "order_id": "502",
+            "order_ref": "shop-502",
+            "receipt_id": "R-502",
+            "charge_id": "ch_shop_502"
+          }
+        ]
+      },
+      {
+        "query": "SELECT (SELECT count(*)::int FROM orders) AS orders,(SELECT count(*)::int FROM payment_links) AS links,(SELECT count(*)::int FROM provider_requests) AS requests,(SELECT count(*)::int FROM unresolved) AS issues",
+        "rows": [
+          {
+            "orders": 2,
+            "links": 1,
+            "requests": 0,
+            "issues": 0
+          }
+        ]
+      },
+      {
+        "sql": "UPDATE orders SET quantity=3 WHERE order_id='502'"
+      },
+      {
+        "query": "SELECT reconcile('ch_shop_502') AS outcome",
+        "rows": [
+          {
+            "outcome": "conflicting saved order"
+          }
+        ]
+      },
+      {
+        "query": "SELECT quantity FROM orders WHERE order_id='502'",
+        "rows": [
+          {
+            "quantity": 3
+          }
+        ]
+      },
+      {
+        "script": "transfer.sql"
+      },
+      {
+        "query": "SELECT reconcile('ch_workshop') AS outcome",
+        "rows": [
+          {
+            "outcome": "recovered"
+          }
+        ]
+      },
+      {
+        "query": "SELECT reconcile('ch_workshop') AS outcome",
+        "rows": [
+          {
+            "outcome": "already recovered"
+          }
+        ]
+      },
+      {
+        "query": "SELECT (SELECT count(*)::int FROM orders) AS orders,(SELECT count(*)::int FROM payment_links) AS links,(SELECT count(*)::int FROM provider_requests) AS requests,(SELECT count(*)::int FROM unresolved) AS issues",
+        "rows": [
+          {
+            "orders": 1,
+            "links": 1,
+            "requests": 0,
+            "issues": 0
+          }
+        ]
+      },
+      {
+        "query": "SELECT order_id,total FROM orders",
+        "rows": [
+          {
+            "order_id": "W9",
+            "total": 80000
+          }
+        ]
+      },
+      {
+        "script": "transfer.sql"
+      },
+      {
+        "sql": "DELETE FROM receipts"
+      },
+      {
+        "query": "SELECT reconcile('ch_workshop') AS outcome",
+        "rows": [
+          {
+            "outcome": "missing receipt"
+          }
+        ]
+      },
+      {
+        "query": "SELECT * FROM unresolved",
+        "rows": [
+          {
+            "charge_id": "ch_workshop",
+            "reason": "missing receipt"
+          }
+        ]
+      },
+      {
+        "query": "SELECT (SELECT count(*)::int FROM orders) AS orders,(SELECT count(*)::int FROM payment_links) AS links,(SELECT count(*)::int FROM provider_requests) AS requests,(SELECT count(*)::int FROM unresolved) AS issues",
+        "rows": [
+          {
+            "orders": 0,
+            "links": 0,
+            "requests": 0,
+            "issues": 1
+          }
+        ]
+      },
+      {
+        "script": "transfer.sql"
+      },
+      {
+        "sql": "UPDATE captures SET order_ref='workshop-W8'"
+      },
+      {
+        "query": "SELECT reconcile('ch_workshop') AS outcome",
+        "rows": [
+          {
+            "outcome": "conflicting order reference"
+          }
+        ]
+      },
+      {
+        "query": "SELECT * FROM unresolved",
+        "rows": [
+          {
+            "charge_id": "ch_workshop",
+            "reason": "conflicting order reference"
+          }
+        ]
+      },
+      {
+        "query": "SELECT (SELECT count(*)::int FROM orders) AS orders,(SELECT count(*)::int FROM payment_links) AS links,(SELECT count(*)::int FROM provider_requests) AS requests,(SELECT count(*)::int FROM unresolved) AS issues",
+        "rows": [
+          {
+            "orders": 0,
+            "links": 0,
+            "requests": 0,
+            "issues": 1
+          }
+        ]
+      },
+      {
+        "script": "transfer.sql"
+      },
+      {
+        "sql": "UPDATE receipts SET destination=NULL"
+      },
+      {
+        "query": "SELECT reconcile('ch_workshop') AS outcome",
+        "rows": [
+          {
+            "outcome": "incomplete receipt"
+          }
+        ]
+      },
+      {
+        "query": "SELECT (SELECT count(*)::int FROM orders) AS orders,(SELECT count(*)::int FROM payment_links) AS links,(SELECT count(*)::int FROM provider_requests) AS requests,(SELECT count(*)::int FROM unresolved) AS issues",
+        "rows": [
+          {
+            "orders": 0,
+            "links": 0,
+            "requests": 0,
+            "issues": 1
+          }
+        ]
+      },
+      {
+        "script": "transfer.sql"
+      },
+      {
+        "sql": "UPDATE captures SET captured=false"
+      },
+      {
+        "query": "SELECT reconcile('ch_workshop') AS outcome",
+        "rows": [
+          {
+            "outcome": "capture and receipt totals or status disagree"
+          }
+        ]
+      },
+      {
+        "query": "SELECT (SELECT count(*)::int FROM orders) AS orders,(SELECT count(*)::int FROM payment_links) AS links,(SELECT count(*)::int FROM provider_requests) AS requests,(SELECT count(*)::int FROM unresolved) AS issues",
+        "rows": [
+          {
+            "orders": 0,
+            "links": 0,
+            "requests": 0,
+            "issues": 1
+          }
+        ]
+      },
+      {
+        "script": "transfer.sql"
+      },
+      {
+        "sql": "UPDATE captures SET amount=90000"
+      },
+      {
+        "query": "SELECT reconcile('ch_workshop') AS outcome",
+        "rows": [
+          {
+            "outcome": "capture and receipt totals or status disagree"
+          }
+        ]
+      },
+      {
+        "query": "SELECT (SELECT count(*)::int FROM orders) AS orders,(SELECT count(*)::int FROM payment_links) AS links,(SELECT count(*)::int FROM provider_requests) AS requests,(SELECT count(*)::int FROM unresolved) AS issues",
+        "rows": [
+          {
+            "orders": 0,
+            "links": 0,
+            "requests": 0,
+            "issues": 1
+          }
+        ]
+      },
+      {
+        "script": "transfer.sql"
+      },
+      {
+        "sql": "UPDATE captures SET currency='usd'"
+      },
+      {
+        "query": "SELECT reconcile('ch_workshop') AS outcome",
+        "rows": [
+          {
+            "outcome": "capture and receipt totals or status disagree"
+          }
+        ]
+      },
+      {
+        "query": "SELECT (SELECT count(*)::int FROM orders) AS orders,(SELECT count(*)::int FROM payment_links) AS links,(SELECT count(*)::int FROM provider_requests) AS requests,(SELECT count(*)::int FROM unresolved) AS issues",
+        "rows": [
+          {
+            "orders": 0,
+            "links": 0,
+            "requests": 0,
+            "issues": 1
+          }
+        ]
+      },
+      {
+        "script": "transfer.sql"
+      },
+      {
+        "sql": "UPDATE receipts SET receipt_id=''"
+      },
+      {
+        "query": "SELECT reconcile('ch_workshop') AS outcome",
+        "rows": [
+          {
+            "outcome": "missing receipt identifier"
+          }
+        ]
+      },
+      {
+        "query": "SELECT charge_id,reason,(SELECT count(*)::int FROM orders) AS orders,(SELECT count(*)::int FROM payment_links) AS links,(SELECT count(*)::int FROM provider_requests) AS requests FROM unresolved",
+        "rows": [
+          {
+            "charge_id": "ch_workshop",
+            "reason": "missing receipt identifier",
+            "orders": 0,
+            "links": 0,
+            "requests": 0
+          }
+        ]
+      },
+      {
+        "script": "transfer.sql"
+      },
+      {
+        "sql": "UPDATE receipts SET receipt_id=E' \\t '"
+      },
+      {
+        "query": "SELECT reconcile('ch_workshop') AS outcome",
+        "rows": [
+          {
+            "outcome": "missing receipt identifier"
+          }
+        ]
+      },
+      {
+        "query": "SELECT charge_id,reason,(SELECT count(*)::int FROM orders) AS orders,(SELECT count(*)::int FROM payment_links) AS links,(SELECT count(*)::int FROM provider_requests) AS requests FROM unresolved",
+        "rows": [
+          {
+            "charge_id": "ch_workshop",
+            "reason": "missing receipt identifier",
+            "orders": 0,
+            "links": 0,
+            "requests": 0
+          }
+        ]
+      },
+      {
+        "script": "transfer.sql"
+      },
+      {
+        "sql": "UPDATE receipts SET charge_id=''"
+      },
+      {
+        "sql": "UPDATE captures SET charge_id=''"
+      },
+      {
+        "query": "SELECT reconcile('') AS outcome",
+        "rows": [
+          {
+            "outcome": "missing charge identifier"
+          }
+        ]
+      },
+      {
+        "query": "SELECT charge_id,reason,(SELECT count(*)::int FROM orders) AS orders,(SELECT count(*)::int FROM payment_links) AS links,(SELECT count(*)::int FROM provider_requests) AS requests FROM unresolved",
+        "rows": [
+          {
+            "charge_id": "",
+            "reason": "missing charge identifier",
+            "orders": 0,
+            "links": 0,
+            "requests": 0
+          }
+        ]
+      },
+      {
+        "script": "transfer.sql"
+      },
+      {
+        "sql": "UPDATE receipts SET charge_id=E' \\t '"
+      },
+      {
+        "sql": "UPDATE captures SET charge_id=E' \\t '"
+      },
+      {
+        "query": "SELECT reconcile(E' \\t ') AS outcome",
+        "rows": [
+          {
+            "outcome": "missing charge identifier"
+          }
+        ]
+      },
+      {
+        "query": "SELECT charge_id,reason,(SELECT count(*)::int FROM orders) AS orders,(SELECT count(*)::int FROM payment_links) AS links,(SELECT count(*)::int FROM provider_requests) AS requests FROM unresolved",
+        "rows": [
+          {
+            "charge_id": " \t ",
+            "reason": "missing charge identifier",
+            "orders": 0,
+            "links": 0,
+            "requests": 0
+          }
+        ]
+      }
+    ],
+    "solution": [
+      {
+        "query": "SELECT order_id,destination FROM orders ORDER BY order_id",
+        "rows": [
+          {
+            "order_id": "501",
+            "destination": "2 Old Wharf"
+          },
+          {
+            "order_id": "502",
+            "destination": "8 Market Square"
+          }
+        ]
+      },
+      {
+        "query": "SELECT * FROM orders WHERE order_id='502'",
+        "rows": [
+          {
+            "order_id": "502",
+            "customer_id": 1,
+            "destination": "8 Market Square",
+            "sku": "TEA",
+            "quantity": 2,
+            "unit_amount": 1200,
+            "total": 2400,
+            "currency": "inr"
+          }
+        ]
+      },
+      {
+        "query": "SELECT * FROM payment_links",
+        "rows": [
+          {
+            "order_id": "502",
+            "order_ref": "shop-502",
+            "receipt_id": "R-502",
+            "charge_id": "ch_shop_502"
+          }
+        ]
+      },
+      {
+        "query": "SELECT (SELECT count(*)::int FROM orders) AS orders,(SELECT count(*)::int FROM payment_links) AS links,(SELECT count(*)::int FROM provider_requests) AS requests,(SELECT count(*)::int FROM unresolved) AS issues",
+        "rows": [
+          {
+            "orders": 2,
+            "links": 1,
+            "requests": 0,
+            "issues": 0
+          }
+        ]
+      }
+    ]
   }
 ]
 

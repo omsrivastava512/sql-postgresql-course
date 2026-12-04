@@ -460,3 +460,11 @@ This delivery adds two research documents and updates six shared records. It imp
 | [Research log](research/database-design/backup-and-recovery/Backup%20and%20recovery%20-%20research%20log.md) | Source register, evidence cross-check and pending native restore, reconciliation and reader verification. |
 
 Updated shared records: README.md and COURSE_MAP.md link the finished research; PUBLICATION.md identifies implementation as the next step; TOPIC_INVENTORY.md keeps O15 planned while linking its specification; VERIFICATION.md records the research-only handoff; NEW_FILES.md lists this delivery. Private learning records, runtime code, fixtures and prior research are unchanged.
+
+## Backup and recovery implementation · 4 December 2026
+
+- [Article 42](articles/42-recovery-point.md) and [lab 42](labs/42-recovery-point/README.md) include setup, solution and independent transfer SQL.
+- [Article 43](articles/43-verifying-a-restore.md) and [lab 43](labs/43-verifying-a-restore/README.md) include setup, solution and independent transfer SQL.
+- [Article 44](articles/44-recovering-a-paid-order.md) and [lab 44](labs/44-recovering-a-paid-order/README.md) include setup, solution and independent transfer SQL.
+
+The shared cases in [cases.json](tests/cases.json) cover all three labs. Lab 43 includes commands to build both archives from the supplied fixtures.

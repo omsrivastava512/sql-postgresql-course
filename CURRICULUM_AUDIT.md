@@ -136,6 +136,10 @@ The implementation follows the committed lifecycle specification while leaving `
 
 Lessons 39–41 extend the additive migration in lesson 17 to representation replacement. O07 gains resumable cross-table copying and value reconciliation. O08 gains a controlled caller handoff, fallback and committed column removal. The three changed-setting exercises use tickets, device thresholds and invoice recipients. O15 restoration remains a separate objective. [Execution evidence](VERIFICATION.md#schema-evolution)
 
+## Backup and recovery implementation · 4 December 2026
+
+O15 now has a recovery-point exercise, a fresh-target restore walkthrough and a later-order reconciliation lab. The embedded suite checks the order identities, historical values and repeat behavior. Native restoration and independent reader trials remain pending. [Verification](VERIFICATION.md#backup-and-recovery)
+
 ## Coverage acceptance
 
 - Each source-study objective above has a course destination; unresolved product choices remain comparative exercises.

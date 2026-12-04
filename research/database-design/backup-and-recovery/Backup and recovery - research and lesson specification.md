@@ -81,4 +81,4 @@ Why keep the charge ID? Stripe can retrieve an existing charge by that ID. With 
 
 ## Handoff
 
-Implement the articles and independent fixtures in a later phase. The **native PostgreSQL 17 dump-and-restore drill** and **reader trials for all three lessons** are **pending**. The results above are acceptance criteria. The companion log records the source passages, the GitLab incident comparison and the evidence to collect when the exercises run. [Research log](Backup%20and%20recovery%20-%20research%20log.md)
+Implementation update, 4 December 2026. The articles and independent labs are available. Lab 43 supplies SQL fixtures and PostgreSQL 17 commands to generate both archives. The native dump-and-restore drill and reader trials remain pending. [Offline verification](../../../VERIFICATION.md#backup-and-recovery) · [Research log](Backup%20and%20recovery%20-%20research%20log.md)

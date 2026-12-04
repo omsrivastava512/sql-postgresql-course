@@ -4,9 +4,9 @@ Status: draft. Initial SQL execution dated 2026-10-17 (Asia/Kolkata); documentat
 
 | Check | Result |
 |---|---|
-| Backup and recovery research, planned lessons 42–44 | [Specification](research/database-design/backup-and-recovery/Backup%20and%20recovery%20-%20research%20and%20lesson%20specification.md) and [research log](research/database-design/backup-and-recovery/Backup%20and%20recovery%20-%20research%20log.md) finished (2026-12-03). Lesson implementation, native PostgreSQL 17 dump-and-restore drill and reader trials pending; expected results are acceptance criteria. |
+| Backup and recovery, labs 42–44 | [Offline SQL results](#backup-and-recovery), 2026-12-04. Native PostgreSQL 17 restore and reader trials pending. |
 | Schema evolution, labs 39–41 | [Embedded suite and walkthrough results](#schema-evolution), 2026-11-24. Native role connections and concurrent schedules await execution. |
-| Shared embedded PostgreSQL execution, labs 01–32 and 39–41 | PASS, 504 assertions across 35 labs on PostgreSQL 18.6 / PGlite 0.5.10 (2026-11-24); [schema-evolution record](#schema-evolution). Labs 33–38 have separate checkers. |
+| Shared embedded PostgreSQL execution, labs 01–32 and 39–44 | PASS, 552 assertions across 38 labs on PostgreSQL 18.6 / PGlite 0.5.10 (2026-12-04). Labs 33–38 use separate checkers. |
 | Authenticated-access SQL-only check, labs 33–35 | PASS, 71 assertions on PostgreSQL 18.6 / PGlite 0.5.10 with synthetic Auth tables/helper/claims, repeated 2026-11-16 |
 | Account-lifecycle SQL-only check, labs 36–38 | PASS, 100 assertions on PostgreSQL 18.6 / PGlite 0.5.10 with synthetic Auth tables/helper/claims (2026-11-16) |
 | Account-lifecycle offline client check | PASS, 52 assertions with mocked fetch; no real Auth/API requests (2026-11-16) |
@@ -30,6 +30,20 @@ The embedded runtime tests SQL behavior only. It cannot establish Docker setup, 
 The six initial labs cover foreign-key failures, role validation and its update gap, derived values and stale copies, delete actions, deferred-check timing, and invoice failure rollback. The test cases also run every successful solution after a fresh setup and exercise setup reset twice.
 
 The Node caller in lab 32 exercises transaction retries and deliberately discards an acknowledged commit's result. HTTP transport, production authorization and deployments remain separate verification objectives. The table above gives current results and the dated sections preserve earlier runs.
+
+## Backup and recovery
+
+4 December 2026. `npm run test:embedded` passed 552 assertions across 38 labs on PostgreSQL 18.6 / PGlite 0.5.10. The 48 new assertions cover the three independent shop and workshop fixtures.
+
+The course link checker resolved 1,570 local links in 128 Markdown files with the private study directory excluded. The inventory contains 45 numbered articles and 44 numbered labs.
+
+| Lab | Observed offline |
+|---|---|
+| [42](labs/42-recovery-point/README.md) | The event ledger yielded only 501 at the snapshot and both orders before deletion. Only booking A had committed by noon. |
+| [43](labs/43-verifying-a-restore/README.md) | Exact order and address-book tuples matched. The verifier raised an exception for the one-row wrong-address copy, a wrong work address and an extra order. The workshop fixture yielded W7 at 800 against the current fee of 850. |
+| [44](labs/44-recovering-a-paid-order/README.md) | A repeat found the existing 502 with its exact receipt facts and one link. W9 replay produced one booking. Missing and conflicting slips produced recorded reasons and zero new orders or links. Empty and whitespace-only receipt or charge IDs produced a review reason, zero orders, zero links and zero provider requests. |
+
+**Pending:** native PostgreSQL 17 archive generation and restore for both fixtures, the live overlapping dump schedule, and unaided reader trials. The offline runner uses SQL fixture data directly. No provider service participates.
 
 ## Backup and recovery research handoff — 2026-12-03
 

@@ -4,11 +4,13 @@ Labs 01–22 offer local PostgreSQL and dedicated Supabase learning-project rout
 
 **Current execution evidence is in [VERIFICATION.md](../VERIFICATION.md).** Instructions being present does not mean both environments have already been tested.
 
-There are 41 numbered labs (01–41). See the [repository overview](../README.md#current-state) for what each recent batch teaches. The shared embedded runner covers 35 labs (01–32 and 39–41); labs 33–38 use the separate SQL and client checks below. No running database service is needed for those repository-only checks when the npm dependencies are already installed. Native role/session tests and real Auth/API tests require their designated disposable environments and have separate verification records.
+There are 44 numbered labs (01–44). See the [repository overview](../README.md#current-state) for what each recent batch teaches. The shared embedded runner covers 38 labs (01–32 and 39–44); labs 33–38 use the separate SQL and client checks below. No running database service is needed for those repository-only checks when the npm dependencies are already installed. Native role/session tests and real Auth/API tests require their designated disposable environments and have separate verification records.
 
 Account-lifecycle drafts [36](36-onboarding-repair/README.md), [37](37-membership-invitations/README.md) and [38](38-sessions-and-access/README.md) continue the authenticated route with independent fixtures. Use their separate [environment guide](../supabase/account-lifecycle/README.md). Repository-only checks are `node tests/verify-account-lifecycle-sql.mjs` and `node tests/verify-account-lifecycle-client.mjs`; the future live checker is `node --env-file=.env.account-lifecycle tests/verify-account-lifecycle.mjs`, with `--mail` for hidden-input captured-mail scenarios. Live execution remains pending.
 
 Labs [39](39-synchronized-representations/README.md), [40](40-migration-reconciliation/README.md), [41](41-retiring-old-contracts/README.md) use independent shop schemas. Run `node tests/verify-schema-evolution.mjs --embedded` for the in-memory route. The native mode `--database` uses a separately supplied disposable PostgreSQL administrator connection in `COURSE_DATABASE_URL`. Native execution is pending. Each setup resets its numbered schema and uses dedicated roles. Each transfer resets its own named schema.
+
+Start the recovery route with [lab 42](42-recovery-point/README.md), [lab 43](43-verifying-a-restore/README.md), [lab 44](44-recovering-a-paid-order/README.md). The shared embedded suite checks all three sets of SQL fixtures. Lab 43 also includes a pending PostgreSQL 17 exercise for generating and restoring two archives.
 
 ## Local PostgreSQL with Docker
 
@@ -78,7 +80,7 @@ For a real database run, set COURSE_DATABASE_URL in your local environment to th
 npm run test:database
 ```
 
-The shared runner covers 35 labs (01–32 and 39–41). Its native mode uses one administrator connection, resets those labs' 35 named course schemas and creates their fixture roles. The latest recorded native shared-suite run covers only labs 01–32; native execution of 39–41 remains pending. Run it on a disposable local cluster; the complete suite is not a supported hosted-Supabase command. It prints server version and results, never the connection string. The earlier labs' individual hosted exercises require a direct or session-mode connection with appropriate SSL settings where persistent sessions are needed. Do not paste passwords into chats or commit them.
+The shared runner covers 38 labs (01–32 and 39–44). Its native mode uses one administrator connection, resets the named course and transfer schemas and creates their fixture roles. The latest recorded native shared-suite run covers only labs 01–32; native execution of 39–44 remains pending. Run it on a disposable local cluster; the complete suite is not a supported hosted-Supabase command. It prints server version and results, never the connection string. The earlier labs' individual hosted exercises require a direct or session-mode connection with appropriate SSL settings where persistent sessions are needed. Do not paste passwords into chats or commit them.
 
 For the five concurrent-session labs, set the same disposable database variable and run
 

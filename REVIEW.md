@@ -99,6 +99,12 @@ These are draft learning tasks. Their SQL mechanisms have bounded execution evid
 
 Keep the prediction and first assistance for each independent student, guest and contractor exercise. Offline reference execution does not supply that reader evidence.
 
+## Revisit backup and recovery
+
+- At the next session, draw the snapshot and the later commit from memory. Predict which booking is missing. [Check the timing](labs/42-recovery-point/README.md#independent-transfer)
+- A week later, compare the accepted fee with a current listing. Name the connection and row evidence you need. [Check the recovered fee](labs/43-verifying-a-restore/README.md#independent-transfer)
+- A month later, decide whether a capture alone can recover a booking. Give the missing fact, the review reason and the expected outgoing request count. [Review the three slips](labs/44-recovering-a-paid-order/README.md#independent-transfer)
+
 ## Another setting for the transaction boundary
 
 A booking transaction creates a reservation and reduces the available-seat count. A constraint then rejects the reservation. Assume both writes are ordinary table writes in that same transaction. Predict which changes remain after rollback, then compare with the [invoice example](articles/06-transaction-boundaries.md).
